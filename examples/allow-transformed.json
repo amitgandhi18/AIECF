@@ -1,0 +1,40 @@
+{
+  "record_id": "edr-000123",
+  "decided_at": "2026-12-16T15:04:05Z",
+  "caller": { "type": "agent", "on_behalf_of": "user-417" },
+  "route": "coding-agents/provider-x",
+  "purpose": "claims-summary",
+  "recipient": {
+    "provider": "provider-x",
+    "model": "model-y",
+    "region": "us",
+    "terms_ref": "agreement-2026-04"
+  },
+  "context": {
+    "labels": [
+      {
+        "context_id": "ctx-889",
+        "source": "warehouse://synthetic/claims",
+        "classification": "restricted",
+        "authorized_use": ["claims-summary"],
+        "issued_at": "2026-12-16T15:03:58Z",
+        "issuer": "data-platform"
+      }
+    ],
+    "unlabeled_content": true
+  },
+  "checks": [
+    { "type": "label", "result": "restricted" },
+    { "type": "detector", "name": "local-pii", "version": "1.2", "result": "person_name" }
+  ],
+  "decision": "allow_transformed",
+  "policy_version": "egress-policy-14",
+  "reasons": ["restricted data needs redaction for this recipient"],
+  "transformations": [{ "category": "person_name", "action": "redact" }],
+  "approval": {
+    "approver": "user-052",
+    "scope": "this content, purpose and recipient",
+    "expires_at": "2026-12-17T15:00:00Z"
+  },
+  "content_digest": "hmac-sha256:1f0c7a5be2d94836a1b7c05d3e8f92614b6da87053c1ef29d84b70a6e5319c2f"
+}

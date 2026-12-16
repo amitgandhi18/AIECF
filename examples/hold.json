@@ -1,0 +1,24 @@
+{
+  "record_id": "edr-000124",
+  "decided_at": "2026-12-16T15:10:22Z",
+  "caller": { "type": "user", "id": "user-417" },
+  "route": "chat-assistant/provider-x",
+  "purpose": "customer-support",
+  "recipient": {
+    "provider": "provider-x",
+    "model": "model-y",
+    "region": "us",
+    "terms_ref": "agreement-2026-04"
+  },
+  "context": {
+    "labels": [],
+    "unlabeled_content": true
+  },
+  "checks": [
+    { "type": "detector", "name": "local-pii", "version": "1.2", "result": "account_number" }
+  ],
+  "decision": "hold",
+  "policy_version": "egress-policy-14",
+  "reasons": ["unlabeled content with a detected identifier needs approval"],
+  "content_digest": "hmac-sha256:8b27e4d016fa93c5720ed1486bc95fa37e0214dd9b63ca587f10e83496a5bd7c"
+}

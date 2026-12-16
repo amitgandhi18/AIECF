@@ -1,0 +1,34 @@
+{
+  "record_id": "edr-000125",
+  "decided_at": "2026-12-16T15:12:40Z",
+  "caller": { "type": "application", "id": "app-reporting" },
+  "route": "reporting/provider-z",
+  "purpose": "marketing-analysis",
+  "recipient": {
+    "provider": "provider-z",
+    "model": "model-q",
+    "region": "unknown",
+    "terms_ref": null
+  },
+  "context": {
+    "labels": [
+      {
+        "context_id": "ctx-902",
+        "source": "warehouse://synthetic/claims",
+        "classification": "restricted",
+        "authorized_use": ["claims-summary"],
+        "issued_at": "2026-12-16T15:12:31Z",
+        "issuer": "data-platform"
+      }
+    ],
+    "unlabeled_content": false
+  },
+  "checks": [{ "type": "label", "result": "restricted" }],
+  "decision": "deny",
+  "policy_version": "egress-policy-14",
+  "reasons": [
+    "purpose is not in the label's authorized use",
+    "no agreed terms for this recipient"
+  ],
+  "content_digest": "hmac-sha256:c40d9e6271ab85f3360e7bd2194fca580b9e36d7f2815ca46d03eb9718f5a62e"
+}
